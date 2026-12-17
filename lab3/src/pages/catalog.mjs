@@ -1,0 +1,6 @@
+import {subjectCard} from '../components/subject-card.mjs';
+import {subjectCarousel} from '../components/subject-carousel.mjs';
+export function renderCatalog(catalog,track){
+ const subjects=catalog.subjects.filter(s=>track==='Все'||s.track===track);
+ return `<section class="university"><p class="kicker">Образование</p><h1>Дисциплины Бауманки</h1><p>Выберите факультет, изучите дисциплину и проверьте себя на практическом примере.</p></section>${subjectCarousel(catalog.subjects)}<section class="program"><div class="section-head"><div><p class="kicker">УЧЕБНЫЕ ПРЕДМЕТЫ</p><h2>Каталог дисциплин</h2></div><button class="action" id="duplicate" ${catalog.subjects.length?'':'disabled'}>＋ Копировать первую карточку</button></div><div class="filters" aria-label="Факультеты">${['Все','ФН','ИУ','ИБМ'].map(t=>`<button data-track="${t}" aria-pressed="${t===track}">${t}</button>`).join('')}<span>Показано: ${subjects.length}</span></div><div class="grid">${subjects.map(subjectCard).join('')}</div>${subjects.length?'':`<div class="empty"><h3>Дисциплины не найдены</h3>${catalog.subjects.length?'<button data-track="Все">Все факультеты</button>':'<button id="restore">Восстановить учебные данные</button>'}</div>`}</section>`;
+}

@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "МГТУ • Дисциплины • ЛР 4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "subjectId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Список дисциплин",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/subjects"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Добавить дисциплину",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/subjects",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Эконометрика\",\n  \"faculty\": \"Инженерный бизнес и менеджмент\",\n  \"summary\": \"Методы анализа экономических данных\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Содержимое ответа\", () => { pm.collectionVariables.set(\"subjectId\", pm.response.json().id); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Получить по идентификатору",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/subjects/{{subjectId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => { pm.expect(pm.response.json().title).to.eql(\"Эконометрика\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Изменить название",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/subjects/{{subjectId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Прикладная эконометрика\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => { pm.expect(pm.response.json().title).to.eql(\"Прикладная эконометрика\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Найти изменённую дисциплину",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/subjects?title=эконометрика"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => { pm.expect(pm.response.json().map(s => s.id)).to.include(pm.collectionVariables.get(\"subjectId\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Удалить дисциплину",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/subjects/{{subjectId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Содержимое ответа\", () => { pm.expect(pm.response.text()).to.eql(\"\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Проверить фильтр после удаления",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/subjects?title=эконометрика"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Содержимое ответа\", () => { pm.expect(pm.response.json().map(s => s.id)).not.to.include(pm.collectionVariables.get(\"subjectId\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Проверить отсутствующую запись",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/subjects/{{subjectId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Содержимое ответа\", () => { pm.expect(pm.response.json()).to.have.property(\"error\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Проверить пустое название",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/subjects",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \" \",\n  \"faculty\": \"Инженерный бизнес и менеджмент\",\n  \"summary\": \"Методы анализа экономических данных\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Содержимое ответа\", () => { pm.expect(pm.response.json()).to.have.property(\"error\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
