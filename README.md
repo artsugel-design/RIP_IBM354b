@@ -1,26 +1,23 @@
-# Разработка интернет-приложений — МГТУ им. Н. Э. Баумана
+# ЛР № 4. Веб-сервис каталога дисциплин МГТУ им. Н. Э. Баумана
+Цугель Арсений Сергеевич, ИБМ3-54Б. Тема продолжает каталог ЛР № 3.
 
-Цугель Арсений Сергеевич, ИБМ3-54Б. Тема работ — МГТУ им. Н. Э. Баумана и каталог дисциплин.
+1. Установите Node.js 22 или 24 с npm.
+2. Откройте терминал в папке lab4. Выполните npm ci, затем npm start.
+3. Откройте http://127.0.0.1:3000/api/subjects — сервер вернёт JSON с шестью дисциплинами.
+4. В Postman Desktop выберите Import и файл postman/BMSTU.postman_collection.json. Запустите запросы сверху вниз или нажмите Run collection. Идентификатор созданной записи сохраняется автоматически. После удаления повторный GET возвращает 404. Пустое название даёт 400.
+5. Покажите преподавателю src/router.js, функцию addSubject в src/model.js и data/subjects.json. Остановить процесс можно через Ctrl+C. Повторный запуск сохраняет изменения.
+6. Сервер печатает метод, путь и статус каждого запроса. Для проверки из второго терминала:
 
-| Работа | Исходники | Отчёт |
-| --- | --- | --- |
-| ЛР №1. HTML/CSS, вариант 18 | [lab1/](lab1/) | [PDF](reports/LR_01_BMSTU.pdf) |
-| ЛР №2. JavaScript, вариант 6 (x²) | [lab2/](lab2/) | [PDF](reports/LR_02_BMSTU.pdf) |
-| ЛР №3. Каталог дисциплин, вариант 4 | [lab3/](lab3/) | [PDF](reports/LR_03_BMSTU.pdf) |
-| ЛР №4. Веб-сервис каталога | [lab4/](lab4/) | [PDF](reports/LR_04_BMSTU.pdf) |
-| ЛР №5. AJAX / XMLHttpRequest | [lab5/](lab5/) | [PDF](reports/LR_05_BMSTU.pdf) |
-| ЛР №6. Fetch и сборка | [lab6/](lab6/) | [PDF](reports/LR_06_BMSTU.pdf) |
-| ДЗ. Функции и 3D-визуализация | [hw/](hw/) | [PDF](reports/DZ_BMSTU.pdf) |
+   ```bash
+   curl -i http://127.0.0.1:3000/api/subjects/calculus
+   curl -i "http://127.0.0.1:3000/api/subjects?title=мат"
+   ```
 
-## Запуск
+Отчёт: [ЛР № 4](../reports/LR_04_BMSTU.pdf).
 
-- **ЛР №1–2:** открыть `calculator.html` из соответствующей папки в браузере. В ЛР №1 проверяется вёрстка, в ЛР №2 — вычисления.
-- **ЛР №3 и ДЗ:** перейти в нужную папку, выполнить `npm start` и открыть <http://127.0.0.1:8080/>. Обе работы используют один порт, поэтому запускайте их по очереди. Готовые сборки уже в папках.
-- **ЛР №4:** в `lab4/` выполнить `npm ci`, затем `npm start`; список доступен по адресу <http://127.0.0.1:3000/api/subjects>. Независимая коллекция для проверки: [Postman](lab4/postman/BMSTU.postman_collection.json).
+Задание: https://github.com/iu5git/JavaScript#лабораторная-работа-4
+Методика: https://github.com/iu5git/JavaScript/tree/main/tutorials/backend/example-expressjs
 
-- **ЛР №5:** запустить API в `lab4/`, затем отдельно `npm start` в `lab5/`. Открыть <http://127.0.0.1:8080/>. По умолчанию CORS запрещён для демонстрации; разрешение только локального origin описано в [инструкции](lab5/README.md).
-- **ЛР №6:** остановить старые серверы. В `lab4/` выполнить `npm ci` и `npm start`. Открыть <http://127.0.0.1:3000/>; готовая сборка в `lab4/public/`. Исходники без сборки и API в `lab6/`; пересборка из этой папки: `npm ci`, затем `npm run build -- ../lab4/public`.
+## ЛР №6: готовая сборка
 
-Отдельные ветки для защиты: [ЛР1](https://github.com/artsugel-design/RIP_IBM354b/tree/lab1-html-css), [ЛР2](https://github.com/artsugel-design/RIP_IBM354b/tree/lab2-calculator-js), [ЛР3](https://github.com/artsugel-design/RIP_IBM354b/tree/lab3-catalog), [ЛР4](https://github.com/artsugel-design/RIP_IBM354b/tree/lab4-api), [ЛР5](https://github.com/artsugel-design/RIP_IBM354b/tree/lab5-ajax), [ЛР6](https://github.com/artsugel-design/RIP_IBM354b/tree/lab6-fetch), [ДЗ](https://github.com/artsugel-design/RIP_IBM354b/tree/hw-catalog).
-
-Требуется Node.js для работ №3–6 и ДЗ. Подробности и примеры — в README каждой работы. Старые файлы калькулятора в корне оставлены без изменений; актуальные версии находятся в `lab1/` и `lab2/`.
+После запуска сервера откройте http://127.0.0.1:3000/ — клиентская сборка ЛР6 находится в `public/` и работает с API этого же сервера. Для проверки ЛР4 используйте `/api/subjects`. Для пересборки см. [ЛР №6](../lab6/).

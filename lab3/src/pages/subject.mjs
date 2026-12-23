@@ -1,3 +1,0 @@
-export function renderSubject(s){
- return `<a href="#/" class="back">‹ В каталог</a><article class="detail"><div class="detail-art"><img src="assets/${s.art}.png" alt=""></div><div class="detail-content"><span class="kicker">УЧЕБНАЯ ДИСЦИПЛИНА &nbsp; / &nbsp; ${s.track.toUpperCase()}</span><h1>${s.title}${s.copy?' · копия':''}</h1><p class="intro">${s.summary}</p><dl><div><dt>Факультет</dt><dd>${s.faculty}</dd></div><div><dt>Темы</dt><dd>${s.keywords}</dd></div></dl><h2>Проверь себя</h2><p>${s.practice}</p><details><summary>Показать разбор</summary><p>${s.answer}</p></details></div></article>`;
-}
