@@ -1,1 +1,0 @@
-{"name":"bmstu-catalog","version":"1.0.0","private":true,"author":"Цугель Арсений Сергеевич","scripts":{"build":"node tools/build.mjs","start":"node tools/server.mjs"},"dependencies":{"bootstrap":"5.3.8"}}
