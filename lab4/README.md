@@ -17,3 +17,7 @@
 
 Задание: https://github.com/iu5git/JavaScript#лабораторная-работа-4
 Методика: https://github.com/iu5git/JavaScript/tree/main/tutorials/backend/example-expressjs
+
+## ЛР №6: готовая сборка
+
+После запуска сервера откройте http://127.0.0.1:3000/ — клиентская сборка ЛР6 находится в `public/` и работает с API этого же сервера. Для проверки ЛР4 используйте `/api/subjects`. Для пересборки см. [ЛР №6](../lab6/).

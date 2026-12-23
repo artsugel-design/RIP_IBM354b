@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { subjectsRouter } from './router.js';
 
@@ -10,8 +11,19 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.json({limit: '32kb'}));
-app.get('/', (_req, res) => res.redirect('/api/subjects'));
+// Optional narrow development-only CORS setting for Lab 5.
+if (process.env.LR5_CORS === '1') {
+  app.use((req, res, next) => {
+    res.vary('Origin');
+    if (req.get('Origin') === 'http://127.0.0.1:8080') {
+      res.set('Access-Control-Allow-Origin', 'http://127.0.0.1:8080');
+    }
+    next();
+  });
+}
 app.use('/api/subjects', subjectsRouter);
+const catalogPublic = fileURLToPath(new URL('../public/', import.meta.url));
+app.use(express.static(catalogPublic, { dotfiles: 'deny' }));
 app.use((_req, res) => res.status(404).json({error: 'Маршрут не найден'}));
 app.use((err, req, res, next) => {
   const code = err.status || 500;
