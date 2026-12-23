@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BMSTU Calculator — ЛР 2</title>
   <link rel="stylesheet" href="style.css">
-  <script type="text/javascript" src="script.js"></script>
+  <script src="script.js" defer></script>
 </head>
 <body class="calculator-only-page">
   <main class="calculator-only-wrap">
     <section class="calculator">
-      <div id="result" class="result">0</div>
+      <div id="result" class="result" role="status" aria-live="polite">0</div>
       <div class="buttons">
         <button id="btn_op_clear" class="my-btn secondary">C</button>
         <button id="btn_op_sign" class="my-btn secondary">+/-</button>
@@ -35,6 +35,8 @@
         <button id="btn_digit_0" class="my-btn zero">0</button>
         <button id="btn_digit_dot" class="my-btn">.</button>
         <button id="btn_op_equal" class="my-btn primary execute">=</button>
+        <button id="btn_op_special" class="my-btn secondary square"
+          type="button" aria-label="Возвести в квадрат">x²</button>
       </div>
     </section>
   </main>

@@ -49,9 +49,7 @@ mark { background:var(--accent); padding:2px 5px; }
 .my-btn.secondary { background:var(--secondary); color:#fff; }
 .zero { grid-column:span 2; }
 .execute { border-radius:12px; }
-.special {
-  width:90px; background:var(--accent); color:#fff; margin-top:6px;
-}
+.square { grid-column: 1 / -1; }
 footer {
   width:min(1050px,90vw); margin:0 auto 30px; display:flex; gap:24px; justify-content:space-between;
   align-items:flex-end; font-size:13px; opacity:.75;

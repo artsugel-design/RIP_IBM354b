@@ -7,6 +7,10 @@ window.onload = function() {
   const outputElement = document.getElementById("result");
   const digitButtons = document.querySelectorAll('[id ^= "btn_digit_"]');
 
+  function formatResult(number) {
+    return String(Number.isInteger(number) ? number : Number(number.toFixed(10)));
+  }
+
   function getCurrentValue() {
     return selectedOperation ? b : a;
   }
@@ -14,7 +18,7 @@ window.onload = function() {
   function setCurrentValue(value) {
     if (selectedOperation) b = value;
     else a = value;
-    outputElement.innerHTML = value === '' ? '0' : value;
+    outputElement.textContent = value === '' ? '0' : value;
   }
 
   function onDigitButtonClicked(digit) {
@@ -27,7 +31,7 @@ window.onload = function() {
 
   digitButtons.forEach(button => {
     button.onclick = function() {
-      onDigitButtonClicked(button.innerHTML);
+      onDigitButtonClicked(button.textContent);
     };
   });
 
@@ -46,7 +50,7 @@ window.onload = function() {
 
   document.getElementById("btn_op_clear").onclick = function() {
     a = ''; b = ''; selectedOperation = null; expressionResult = '';
-    outputElement.innerHTML = 0;
+    outputElement.textContent = 0;
   };
 
   document.getElementById("btn_op_sign").onclick = function() {
@@ -69,23 +73,23 @@ window.onload = function() {
       case '-': expressionResult = (+a) - (+b); break;
       case '/':
         if ((+b) === 0) {
-          outputElement.innerHTML = 'Ошибка';
+          outputElement.textContent = 'Ошибка';
           a = ''; b = ''; selectedOperation = null; return;
         }
         expressionResult = (+a) / (+b); break;
       default: return;
     }
-    a = String(Number.isInteger(expressionResult) ? expressionResult : Number(expressionResult.toFixed(10)));
+    a = formatResult(expressionResult);
     b = '';
     selectedOperation = null;
-    outputElement.innerHTML = a;
+    outputElement.textContent = a;
   };
 
   const specialButton = document.getElementById("btn_op_special");
-  if (specialButton) specialButton.onclick = function() {
+  specialButton.onclick = function() {
     const value = getCurrentValue();
     if (value === '') return;
     const number = Number(value);
-    setCurrentValue(String(number * number));
+    setCurrentValue(formatResult(number * number));
   };
 };
